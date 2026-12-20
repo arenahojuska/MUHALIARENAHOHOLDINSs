@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TestFlow Report Steps · Leave request flow</title>
+<style>
+:root{
+  --blue:#0078D4;--blue-hover:#106EBE;--blue-dark:#005A9E;--tint:#DEECF9;--tint-2:#EFF6FC;
+  --text:#201F1E;--muted:#605E5C;--line:#E1DFDD;--bg:#FAF9F8;--card:#FFFFFF;
+  --green:#107C10;--amber:#8A6A00;--red:#A4262C;--code:#F3F2F1;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--text);background:var(--bg);font-size:14px;line-height:1.45}
+code,.mono{font-family:Consolas,"Cascadia Mono",ui-monospace,monospace}
+button{font-family:inherit;cursor:pointer}
+a{color:var(--blue)}
+
+/* header */
+.top{background:var(--blue);color:#fff}
+.top-in{max-width:1180px;margin:0 auto;padding:22px 28px 26px;display:flex;flex-wrap:wrap;gap:20px;align-items:flex-end}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;opacity:.95}
+.logo{width:30px;height:30px;border-radius:7px;background:#fff;display:grid;place-items:center}
+.title-block{flex:1 1 520px}
+.title-block h1{margin:10px 0 4px;font-size:28px;line-height:1.2}
+.title-block p{margin:0;color:#DEECF9}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{height:36px;padding:0 14px;border-radius:6px;border:1px solid transparent;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn-light{background:#fff;color:var(--blue-dark)}
+.btn-light:hover{background:var(--tint)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 60px}
+
+/* session facts */
+.facts{margin-top:-14px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.06);display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.fact{padding:14px 18px;border-right:1px solid var(--line)}
+.fact:last-child{border-right:none}
+.fact .k{font-size:12px;color:var(--muted);font-weight:600}
+.fact .v{font-size:18px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fact .v.small{font-size:14px;font-weight:600;white-space:normal}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:16px 0 12px;display:flex;flex-direction:column;gap:10px;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.search{flex:1 1 320px;height:38px;border:1px solid #C8C6C4;border-radius:6px;background:#fff;display:flex;align-items:center;gap:8px;padding:0 10px}
+.search input{border:none;outline:none;flex:1;font:inherit;background:transparent}
+.search:focus-within{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);user-select:none}
+.toggle input{width:16px;height:16px;accent-color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.chip .n{background:var(--code);border-radius:9px;padding:0 6px;font-size:11px}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed="true"] .n{background:rgba(255,255,255,.25)}
+.count-note{font-size:12px;color:var(--muted)}
+
+/* layout */
+.layout{display:flex;flex-wrap:wrap;gap:24px;margin-top:18px;align-items:flex-start}
+.nav{flex:1 1 230px;max-width:260px;position:sticky;top:200px}
+.main{flex:999 1 560px;min-width:0}
+.nav h2{font-size:12px;letter-spacing:.6px;color:var(--muted);margin:0 0 8px}
+.nav a{display:block;text-decoration:none;color:var(--text);padding:8px 10px;border-radius:6px;font-size:13px}
+.nav a:hover{background:var(--tint-2)}
+.nav a .u{display:block;color:var(--muted);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav a .s{float:right;color:var(--muted);font-size:12px}
+
+/* page groups */
+.page{margin-bottom:22px}
+.page-head{display:flex;align-items:center;gap:10px;padding:10px 0}
+.page-head .pin{width:28px;height:28px;border-radius:50%;background:var(--tint);display:grid;place-items:center;flex-shrink:0}
+.page-head h3{margin:0;font-size:16px}
+.page-head .url{font-size:12px;color:var(--muted);word-break:break-all}
+
+/* steps */
+.steps{list-style:none;margin:0;padding:0;border-left:2px solid var(--tint);margin-left:13px}
+.step{position:relative;margin:0 0 10px 22px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.step::before{content:"";position:absolute;left:-29px;top:20px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.step-main{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;padding:12px 14px;align-items:start}
+.num{font-weight:700;color:var(--blue-dark);font-size:15px;padding-top:2px}
+.act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:5px;font-size:12px;font-weight:700;background:var(--tint);color:var(--blue-dark)}
+.badge svg{width:14px;height:14px}
+.desc{font-weight:600}
+.meta{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
+.fields{display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px;margin-top:10px;font-size:13px}
+.fields .k{color:var(--muted);font-weight:600;padding-top:5px}
+.xp{display:flex;gap:6px;align-items:stretch;min-width:0}
+.xp code{flex:1;min-width:0;background:var(--code);border-radius:5px;padding:5px 8px;font-size:12.5px;word-break:break-all}
+.copy{border:1px solid var(--blue);background:#fff;color:var(--blue);border-radius:5px;font-size:12px;font-weight:600;padding:0 10px}
+.copy:hover{background:var(--tint-2)}
+.copy.done{background:var(--green);border-color:var(--green);color:#fff}
+.val{background:var(--tint-2);border:1px solid var(--tint);border-radius:5px;padding:4px 8px;font-size:12.5px;display:inline-block;word-break:break-all}
+.note{font-size:12.5px;background:#FFF9E6;border:1px solid #F2D68A;border-radius:6px;padding:6px 9px;color:#5C4600}
+.shot{margin:0 14px 14px 70px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#F3F2F1}
+.shot-bar{display:flex;align-items:center;gap:6px;padding:6px 10px;background:#E8E6E4;font-size:11px;color:var(--muted)}
+.shot-bar i{width:8px;height:8px;border-radius:50%;background:#C8C6C4;display:inline-block}
+.shot-body{height:120px;position:relative;padding:14px 18px}
+.ph{height:10px;border-radius:5px;background:#E1DFDD;margin-bottom:10px}
+.hl{position:absolute;border:2px solid var(--blue);background:rgba(0,120,212,.15);border-radius:4px}
+.hl span{position:absolute;top:-22px;left:-2px;background:var(--blue-dark);color:#fff;font-size:10px;padding:2px 6px;border-radius:3px;white-space:nowrap}
+.hide-shots .shot{display:none}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:10px;display:none}
+
+footer{margin-top:28px;font-size:12px;color:var(--muted);text-align:center}
+
+@media (max-width:820px){
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fact:nth-child(2n){border-right:none}
+  .fact{border-bottom:1px solid var(--line)}
+  .nav{max-width:none;position:static}
+  .toolbar{position:static}
+  .step-main{grid-template-columns:34px minmax(0,1fr)}
+  .meta{grid-column:2;text-align:left}
+  .fields{grid-template-columns:minmax(0,1fr)}
+  .fields .k{padding-top:0}
+  .shot{margin-left:14px}
+}
+@media print{
+  .toolbar,.top-actions,.copy,.nav{display:none!important}
+  .top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .step{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <div class="title-block">
+      <div class="brand"><span class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0078D4" stroke-width="2.2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg></span>TestFlow Report Steps</div>
+      <h1 id="sessionName">Leave request flow</h1>
+      <p>Recorded manual session · every action, with its XPath and value</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-light" id="copyAll" type="button">Copy all XPaths</button>
+      <button class="btn btn-ghost" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="facts" aria-label="Session summary">
+    <div class="fact"><div class="k">Steps</div><div class="v" id="fSteps">0</div></div>
+    <div class="fact"><div class="k">Pages visited</div><div class="v" id="fPages">0</div></div>
+    <div class="fact"><div class="k">Duration</div><div class="v">6 min 42 s</div></div>
+    <div class="fact"><div class="k">Started</div><div class="v small">13 Dec 2026 · 18:02:11</div></div>
+    <div class="fact"><div class="k">Browser</div><div class="v small">Chrome 143 · Windows 11</div></div>
+    <div class="fact"><div class="k">Window</div><div class="v small">1536 × 864</div></div>
+  </section>
+
+  <div class="toolbar">
+    <div class="row">
+      <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#605E5C" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-5-5"></path></svg><input id="q" type="search" placeholder="Search steps, XPaths or values" aria-label="Search steps"></label>
+      <label class="toggle"><input type="checkbox" id="shots" checked> Show screenshots</label>
+      <span class="count-note" id="countNote"></span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by action"></div>
+  </div>
+
+  <div class="layout">
+    <nav class="nav" aria-label="Pages">
+      <h2>PAGES</h2>
+      <div id="navList"></div>
+    </nav>
+    <main class="main" id="main">
+      <div class="empty" id="empty">No steps match your search or filter.</div>
+    </main>
+  </div>
+
+  <footer>Generated by TestFlow Report Steps · Sample report with example data</footer>
+</div>
+
+<script type="application/json" id="tf-report-data">
+{
+ "format": "testflow-report-steps",
+ "version": 1,
+ "session": {
+  "name": "Leave request flow",
+  "startedAt": "2026-12-13T18:02:11+02:00",
+  "timezone": "Africa/Johannesburg",
+  "durationMs": 402000,
+  "browser": "Chrome 143",
+  "os": "Windows 11",
+  "window": "1536x864",
+  "stepCount": 43
+ },
+ "pages": [
+  {
+   "id": "p1",
+   "title": "Sign in",
+   "url": "https://leave.example.com/login"
+  },
+  {
+   "id": "p2",
+   "title": "Dashboard",
+   "url": "https://leave.example.com/dashboard"
+  },
+  {
+   "id": "p3",
+   "title": "New leave request",
+   "url": "https://leave.example.com/leave/new"
+  },
+  {
+   "id": "p4",
+   "title": "My requests",
+   "url": "https://leave.example.com/leave/requests"
+  },
+  {
+   "id": "p5",
+   "title": "Leave policy (new tab)",
+   "url": "https://leave.example.com/help/leave-policy"
+  }
+ ],
+ "steps": [
+  {
+   "number": 1,
+   "pageId": "p1",
+   "actionType": "open",
+   "action": "Open URL",
+   "description": "Opened the sign-in page",
+   "xpath": null,
+   "value": "https://leave.example.com/login",
+   "note": null,
+   "time": "18:02:11",
+   "screenshot": null
+  },
+  {
+   "number": 2,
+   "pageId": "p1",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked the Email field",
+   "xpath": "//input[@name='email']",
+   "value": null,
+   "note": null,
+   "time": "18:02:15",
+   "screenshot": null
+  },
+  {
+   "number": 3,
+   "pageId": "p1",
+   "actionType": "type",
+   "action": "Type",
+   "description": "Typed into the Email field",
+   "xpath": "//input[@name='email']",
+   "value": "arenaho@example.com",
+   "note": null,
+   "time": "18:02:21",
+   "screenshot": null
+  },
+  {
+   "number": 4,
+   "pageId": "p1",
+   "actionType": "key",
+   "action": "Press key",
+   "description": "Pressed Tab to move to the next field",
+   "xpath": "//input[@name='email']",
+   "value": "Tab",
+   "note": null,
+   "time": "18:02:22",
+   "screenshot": null
+  },
+  {
+   "number": 5,
+   "pageId": "p1",
+   "actionType": "type",
+   "action": "Type",
+   "description": "Typed into the Password field",
+   "xpath": "//input[@type='password']",
+   "value": "Welcome@TestFlow1",
+   "note": null,
+   "time": "18:02:27",
+   "screenshot": null
+  },
+  {
+   "number": 6,
+   "pageId": "p1",
+   "actionType": "check",
+   "action": "Tick checkbox",
+   "description": "Ticked “Remember me”",
+   "xpath": "//label[.='Remember me']/input",
+   "value": "checked",
+   "note": null,
+   "time": "18:02:30",
+   "screenshot": null
+  },
+  {
+   "number": 7,
+   "pageId": "p1",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked the “Sign in” button",
+   "xpath": "//button[normalize-space()='Sign in']",
+   "value": null,
+   "note": null,
+   "time": "18:02:32",
+   "screenshot": null
+  },
+  {
+   "number": 8,
+   "pageId": "p2",
+   "actionType": "navigate",
+   "action": "Page changed",
+   "description": "Page changed to the dashboard",
+   "xpath": null,
+   "value": "https://leave.example.com/dashboard",
+   "note": null,
+   "time": "18:02:34",
+   "screenshot": null
+  },
+  {
+   "number": 9,
+   "pageId": "p2",
+   "actionType": "hover",
+   "action": "Hover",
+   "description": "Hovered over the “Leave” menu",
+   "xpath": "//nav//a[normalize-space()='Leave']",
+   "value": null,
+   "note": null,
+   "time": "18:02:39",
+   "screenshot": null
+  },
+  {
+   "number": 10,
+   "pageId": "p2",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked “New request” in the Leave menu",
+   "xpath": "//a[normalize-space()='New request']",
+   "value": null,
+   "note": null,
+   "time": "18:02:41",
+   "screenshot": null
+  },
+  {
+   "number": 11,
+   "pageId": "p3",
+   "actionType": "navigate",
+   "action": "Page changed",
+   "description": "Page changed to New leave request",
+   "xpath": null,
+   "value": "https://leave.example.com/leave/new",
+   "note": null,
+   "time": "18:02:42",
+   "screenshot": null
+  },
+  {
+   "number": 12,
+   "pageId": "p3",
+   "actionType": "select",
+   "action": "Select option",
+   "description": "Chose a leave type from the dropdown",
+   "xpath": "//select[@name='leaveType']",
+   "value": "Annual leave",
+   "note": null,
+   "time": "18:02:48",
+   "screenshot": null
+  },
+  {
+   "number": 13,
+   "pageId": "p3",
+   "actionType": "date",
+   "action": "Pick date",
+   "description": "Picked the start date",
+   "xpath": "//input[@name='startDate']",
+   "value": "2026-12-21",
+   "note": null,
+   "time": "18:02:55",
+   "screenshot": null
+  },
+  {
+   "number": 14,
+   "pageId": "p3",
+   "actionType": "date",
+   "action": "Pick date",
+   "description": "Picked the end date",
+   "xpath": "//input[@name='endDate']",
+   "value": "2026-12-24",
+   "note": null,
+   "time": "18:03:01",
+   "screenshot": null
+  },
+  {
+   "number": 15,
+   "pageId": "p3",
+   "actionType": "radio",
+   "action": "Choose radio",
+   "description": "Chose “Full day”",
+   "xpath": "//label[.='Full day']/input",
+   "value": "Full day",
+   "note": null,
+   "time": "18:03:04",
+   "screenshot": null
+  },
+  {
+   "number": 16,
+   "pageId": "p3",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Opened the “Backup person” list",
+   "xpath": "//div[@role='combobox'][@aria-label='Backup person']",
+   "value": null,
+   "note": null,
+   "time": "18:03:08",
+   "screenshot": null
+  },
+  {
+   "number": 17,
+   "pageId": "p3",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Chose “Thandi Mokoena” from the list",
+   "xpath": "//li[@role='option'][.='Thandi Mokoena']",
+   "value": "Thandi Mokoena",
+   "note": null,
+   "time": "18:03:10",
+   "screenshot": null
+  },
+  {
+   "number": 18,
+   "pageId": "p3",
+   "actionType": "clear",
+   "action": "Clear field",
+   "description": "Cleared the Reason field",
+   "xpath": "//textarea[@name='reason']",
+   "value": null,
+   "note": null,
+   "time": "18:03:14",
+   "screenshot": null
+  },
+  {
+   "number": 19,
+   "pageId": "p3",
+   "actionType": "type",
+   "action": "Type",
+   "description": "Typed into the Reason field",
+   "xpath": "//textarea[@name='reason']",
+   "value": "Family holiday over Christmas",
+   "note": null,
+   "time": "18:03:25",
+   "screenshot": null
+  },
+  {
+   "number": 20,
+   "pageId": "p3",
+   "actionType": "scroll",
+   "action": "Scroll",
+   "description": "Scrolled the page down",
+   "xpath": null,
+   "value": "Down 640 px (to 640 of 1820)",
+   "note": null,
+   "time": "18:03:29",
+   "screenshot": null
+  },
+  {
+   "number": 21,
+   "pageId": "p3",
+   "actionType": "upload",
+   "action": "Upload file",
+   "description": "Uploaded a supporting document",
+   "xpath": "//input[@type='file'][@name='attachment']",
+   "value": "leave-approval.pdf (84 KB)",
+   "note": null,
+   "time": "18:03:40",
+   "screenshot": null
+  },
+  {
+   "number": 22,
+   "pageId": "p3",
+   "actionType": "toggle",
+   "action": "Switch",
+   "description": "Turned on “Notify my manager”",
+   "xpath": "//button[@role='switch'][@aria-label='Notify my manager']",
+   "value": "On",
+   "note": null,
+   "time": "18:03:44",
+   "screenshot": null
+  },
+  {
+   "number": 23,
+   "pageId": "p3",
+   "actionType": "slider",
+   "action": "Move slider",
+   "description": "Set “Hours per day” with the slider",
+   "xpath": "//input[@type='range'][@name='hours']",
+   "value": "8",
+   "note": null,
+   "time": "18:03:49",
+   "screenshot": null
+  },
+  {
+   "number": 24,
+   "pageId": "p3",
+   "actionType": "rclick",
+   "action": "Right click",
+   "description": "Right-clicked the “Leave policy” link",
+   "xpath": "//a[normalize-space()='Leave policy']",
+   "value": null,
+   "note": null,
+   "time": "18:03:53",
+   "screenshot": null
+  },
+  {
+   "number": 25,
+   "pageId": "p5",
+   "actionType": "tab",
+   "action": "New tab",
+   "description": "A new tab opened with the leave policy",
+   "xpath": null,
+   "value": "https://leave.example.com/help/leave-policy",
+   "note": null,
+   "time": "18:03:55",
+   "screenshot": null
+  },
+  {
+   "number": 26,
+   "pageId": "p5",
+   "actionType": "scroll",
+   "action": "Scroll",
+   "description": "Scrolled the “Annual leave” section into view",
+   "xpath": "//h2[normalize-space()='Annual leave']",
+   "value": "Down 1200 px",
+   "note": null,
+   "time": "18:04:02",
+   "screenshot": null
+  },
+  {
+   "number": 27,
+   "pageId": "p5",
+   "actionType": "dblclick",
+   "action": "Double click",
+   "description": "Double-clicked the text “15 working days”",
+   "xpath": "//p[contains(.,'15 working days')]",
+   "value": "15 working days",
+   "note": null,
+   "time": "18:04:06",
+   "screenshot": null
+  },
+  {
+   "number": 28,
+   "pageId": "p5",
+   "actionType": "copy",
+   "action": "Copy text",
+   "description": "Copied the selected text",
+   "xpath": null,
+   "value": "15 working days",
+   "note": null,
+   "time": "18:04:07",
+   "screenshot": null
+  },
+  {
+   "number": 29,
+   "pageId": "p3",
+   "actionType": "tabswitch",
+   "action": "Switch tab",
+   "description": "Switched back to New leave request",
+   "xpath": null,
+   "value": "https://leave.example.com/leave/new",
+   "note": null,
+   "time": "18:04:12",
+   "screenshot": null
+  },
+  {
+   "number": 30,
+   "pageId": "p3",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked the Notes field",
+   "xpath": "//textarea[@name='notes']",
+   "value": null,
+   "note": null,
+   "time": "18:04:15",
+   "screenshot": null
+  },
+  {
+   "number": 31,
+   "pageId": "p3",
+   "actionType": "paste",
+   "action": "Paste",
+   "description": "Pasted into the Notes field",
+   "xpath": "//textarea[@name='notes']",
+   "value": "15 working days",
+   "note": null,
+   "time": "18:04:16",
+   "screenshot": null
+  },
+  {
+   "number": 32,
+   "pageId": "p3",
+   "actionType": "frame",
+   "action": "Enter iframe",
+   "description": "Entered the e-signature frame",
+   "xpath": "//iframe[@title='E-signature']",
+   "value": null,
+   "note": "The next steps happen inside this iframe. Switch to it first: //iframe[@title='E-signature']",
+   "time": "18:04:20",
+   "screenshot": null
+  },
+  {
+   "number": 33,
+   "pageId": "p3",
+   "actionType": "type",
+   "action": "Type",
+   "description": "Typed into “Full name” inside the frame",
+   "xpath": "//input[@name='signerName']",
+   "value": "Arenaho Juska",
+   "note": "Inside iframe //iframe[@title='E-signature']",
+   "time": "18:04:27",
+   "screenshot": null
+  },
+  {
+   "number": 34,
+   "pageId": "p3",
+   "actionType": "drag",
+   "action": "Drag and drop",
+   "description": "Dragged the signature onto the signature box",
+   "xpath": "//div[@id='sig-source'] → //div[@id='sig-target']",
+   "value": "from (64, 210) to (412, 236)",
+   "note": "Inside iframe //iframe[@title='E-signature']",
+   "time": "18:04:34",
+   "screenshot": null
+  },
+  {
+   "number": 35,
+   "pageId": "p3",
+   "actionType": "frameout",
+   "action": "Leave iframe",
+   "description": "Left the e-signature frame",
+   "xpath": null,
+   "value": "Back to the main page",
+   "note": null,
+   "time": "18:04:36",
+   "screenshot": null
+  },
+  {
+   "number": 36,
+   "pageId": "p3",
+   "actionType": "uncheck",
+   "action": "Untick checkbox",
+   "description": "Unticked “Save as draft”",
+   "xpath": "//label[.='Save as draft']/input",
+   "value": "unchecked",
+   "note": null,
+   "time": "18:04:40",
+   "screenshot": null
+  },
+  {
+   "number": 37,
+   "pageId": "p3",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked the “Submit request” button",
+   "xpath": "//button[normalize-space()='Submit request']",
+   "value": null,
+   "note": null,
+   "time": "18:04:43",
+   "screenshot": null
+  },
+  {
+   "number": 38,
+   "pageId": "p3",
+   "actionType": "alert",
+   "action": "Browser dialog",
+   "description": "A confirm dialog appeared and was accepted",
+   "xpath": null,
+   "value": "“Submit this leave request?” → OK",
+   "note": null,
+   "time": "18:04:45",
+   "screenshot": null
+  },
+  {
+   "number": 39,
+   "pageId": "p4",
+   "actionType": "navigate",
+   "action": "Page changed",
+   "description": "Page changed to My requests",
+   "xpath": null,
+   "value": "https://leave.example.com/leave/requests",
+   "note": null,
+   "time": "18:04:46",
+   "screenshot": null
+  },
+  {
+   "number": 40,
+   "pageId": "p4",
+   "actionType": "click",
+   "action": "Click",
+   "description": "Clicked “View” on the request for 21 Dec",
+   "xpath": "//tr[td='21 Dec 2026']//a[.='View']",
+   "value": null,
+   "note": null,
+   "time": "18:05:02",
+   "screenshot": null
+  },
+  {
+   "number": 41,
+   "pageId": "p4",
+   "actionType": "back",
+   "action": "Back",
+   "description": "Went back to My requests",
+   "xpath": null,
+   "value": "https://leave.example.com/leave/requests",
+   "note": null,
+   "time": "18:05:20",
+   "screenshot": null
+  },
+  {
+   "number": 42,
+   "pageId": "p4",
+   "actionType": "reload",
+   "action": "Reload",
+   "description": "Reloaded the page",
+   "xpath": null,
+   "value": "https://leave.example.com/leave/requests",
+   "note": null,
+   "time": "18:05:31",
+   "screenshot": null
+  },
+  {
+   "number": 43,
+   "pageId": "p4",
+   "actionType": "key",
+   "action": "Press key",
+   "description": "Pressed Enter in the search box",
+   "xpath": "//input[@placeholder='Search requests']",
+   "value": "Enter",
+   "note": null,
+   "time": "18:08:53",
+   "screenshot": null
+  }
+ ]
+}
+</script>
+<script>
+// ---------- action types (icon paths are simple strokes) ----------
+const ACT = {
+  open:     {label:"Open URL",        icon:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'},
+  navigate: {label:"Page changed",    icon:'<path d="M5 12h14M13 6l6 6-6 6"/>'},
+  click:    {label:"Click",           icon:'<path d="M5 3l12 8-5 1.2L9 17z"/>'},
+  dblclick: {label:"Double click",    icon:'<path d="M5 3l12 8-5 1.2L9 17z"/><path d="M18 17l2 2M20 15l1.5 0"/>'},
+  rclick:   {label:"Right click",     icon:'<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v7M12 10h6"/>'},
+  type:     {label:"Type",            icon:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M7 14h10"/>'},
+  clear:    {label:"Clear field",     icon:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M10 10l4 4M14 10l-4 4"/>'},
+  key:      {label:"Press key",       icon:'<rect x="4" y="7" width="16" height="10" rx="2"/><path d="M9 12h6"/>'},
+  select:   {label:"Select option",   icon:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M15 11l-3 3-3-3"/>'},
+  check:    {label:"Tick checkbox",   icon:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>'},
+  uncheck:  {label:"Untick checkbox", icon:'<rect x="4" y="4" width="16" height="16" rx="3"/>'},
+  radio:    {label:"Choose radio",    icon:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'},
+  toggle:   {label:"Switch",          icon:'<rect x="3" y="8" width="18" height="8" rx="4"/><circle cx="16" cy="12" r="2"/>'},
+  date:     {label:"Pick date",       icon:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'},
+  upload:   {label:"Upload file",     icon:'<path d="M12 16V4M7 9l5-5 5 5M5 20h14"/>'},
+  hover:    {label:"Hover",           icon:'<path d="M5 3l12 8-5 1.2L9 17z"/><circle cx="17" cy="17" r="3"/>'},
+  scroll:   {label:"Scroll",          icon:'<rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/>'},
+  drag:     {label:"Drag and drop",   icon:'<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3"/>'},
+  slider:   {label:"Move slider",     icon:'<path d="M4 12h16"/><circle cx="14" cy="12" r="3"/>'},
+  frame:    {label:"Enter iframe",    icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><rect x="8" y="9" width="8" height="6"/>'},
+  frameout: {label:"Leave iframe",    icon:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 12h8M14 9l-4 3 4 3"/>'},
+  tab:      {label:"New tab",         icon:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 11h18M8 7V4h8v3"/>'},
+  tabswitch:{label:"Switch tab",      icon:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>'},
+  alert:    {label:"Browser dialog",  icon:'<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'},
+  back:     {label:"Back",            icon:'<path d="M19 12H5M11 6l-6 6 6 6"/>'},
+  reload:   {label:"Reload",          icon:'<path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/>'},
+  copy:     {label:"Copy text",       icon:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/>'},
+  paste:    {label:"Paste",           icon:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9z"/>'}
+};
+
+const SHOTS = {2:[40,30,220,26,"input[name=email]"],3:[40,30,220,26,"Email"],5:[40,64,220,26,"Password"],6:[40,98,18,18,"Remember me"],7:[40,124,120,28,"Sign in"],9:[20,14,70,22,"Leave"],10:[20,44,110,22,"New request"],12:[40,30,200,26,"Leave type"],13:[40,64,140,26,"Start date"],14:[200,64,140,26,"End date"],15:[40,98,16,16,"Full day"],16:[40,124,220,26,"Backup person"],17:[40,152,180,22,"option"],18:[380,30,240,60,"Reason"],19:[380,30,240,60,"Reason"],21:[40,40,180,28,"Attachment"],22:[40,84,40,20,"switch"],23:[40,118,200,16,"Hours"],24:[40,150,100,18,"Leave policy"],26:[40,20,160,24,"Annual leave"],27:[40,58,140,18,"text"],30:[380,110,240,40,"Notes"],31:[380,110,240,40,"Notes"],32:[40,20,300,90,"iframe"],33:[60,40,200,24,"Full name"],34:[220,40,110,40,"drop"],36:[40,40,16,16,"Save as draft"],37:[40,70,140,30,"Submit request"],40:[460,50,50,22,"View"],43:[40,20,220,26,"Search"]};
+// ---------- report data (read from the embedded JSON block) ----------
+const DATA = JSON.parse(document.getElementById("tf-report-data").textContent);
+const PAGES = DATA.pages;
+const BASE = new URL(PAGES[0].url).origin;
+const STEPS = DATA.steps.map(s => ({p:s.pageId, a:s.actionType, d:s.description, x:s.xpath||"", v:s.value||"", t:s.time, n:s.note||undefined,
+  hl: SHOTS[s.number] || null}));
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const icon = a => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ACT[a].icon}</svg>`;
+STEPS.forEach((s,i)=>s.i=i+1);
+let filter = null;
+
+function copyText(text, btn){
+  const done = () => { if(!btn) return; const o=btn.textContent; btn.textContent="Copied ✓"; btn.classList.add("done"); setTimeout(()=>{btn.textContent=o;btn.classList.remove("done")},1400); };
+  try { navigator.clipboard.writeText(text).then(done, () => fallback(text, done)); } catch(e){ fallback(text, done); }
+}
+function fallback(text, done){
+  const t=document.createElement("textarea"); t.value=text; document.body.appendChild(t); t.select();
+  try{document.execCommand("copy")}catch(e){} t.remove(); done();
+}
+
+function stepHTML(s){
+  const shot = s.hl ? `<div class="shot"><div class="shot-bar"><i></i><i></i><i></i><span class="mono">Screenshot · step ${s.i}</span></div><div class="shot-body">
+      <div class="ph" style="width:38%"></div><div class="ph" style="width:62%"></div><div class="ph" style="width:48%"></div><div class="ph" style="width:30%"></div>
+      <div class="hl" style="left:${s.hl[0]+18}px;top:${s.hl[1]+14}px;width:${s.hl[2]}px;height:${s.hl[3]}px"><span>${esc(s.hl[4])}</span></div></div></div>` : "";
+  const xp = s.x ? `<div class="k">XPath</div><div class="xp"><code>${esc(s.x)}</code><button class="copy" type="button" data-copy="${esc(s.x)}">Copy</button></div>` : "";
+  const val = s.v ? `<div class="k">Value</div><div><span class="val mono">${esc(s.v)}</span></div>` : "";
+  const note = s.n ? `<div class="k">Note</div><div class="note">${esc(s.n)}</div>` : "";
+  return `<li class="step" id="step-${s.i}" data-a="${s.a}">
+    <div class="step-main">
+      <div class="num">${s.i}</div>
+      <div>
+        <div class="act"><span class="badge">${icon(s.a)}${ACT[s.a].label}</span><span class="desc">${esc(s.d)}</span></div>
+        ${(xp||val||note)?`<div class="fields">${xp}${val}${note}</div>`:""}
+      </div>
+      <div class="meta">${s.t}</div>
+    </div>${shot}</li>`;
+}
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase();
+  const vis = STEPS.filter(s => (!filter || s.a===filter) &&
+     (!q || [s.d,s.x,s.v,ACT[s.a].label,s.n||""].join(" ").toLowerCase().includes(q)));
+  // group consecutive steps by page, keeping recording order
+  const groups=[]; vis.forEach(s=>{const g=groups[groups.length-1]; if(g&&g.p===s.p) g.steps.push(s); else groups.push({p:s.p,steps:[s]});});
+  const main=$("#main"); main.querySelectorAll(".page").forEach(n=>n.remove());
+  groups.forEach((g,gi)=>{
+    const pg=PAGES.find(p=>p.id===g.p);
+    const sec=document.createElement("section"); sec.className="page"; sec.id=`grp-${gi}`;
+    sec.innerHTML=`<div class="page-head"><span class="pin"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#005A9E" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg></span><div><h3>${esc(pg.title)}</h3><div class="url mono">${esc(pg.url)}</div></div></div><ol class="steps">${g.steps.map(stepHTML).join("")}</ol>`;
+    main.appendChild(sec);
+  });
+  $("#empty").style.display = vis.length ? "none" : "block";
+  $("#countNote").textContent = vis.length===STEPS.length ? `${STEPS.length} steps` : `Showing ${vis.length} of ${STEPS.length} steps`;
+  $("#navList").innerHTML = groups.map((g,gi)=>{const pg=PAGES.find(p=>p.id===g.p);
+    return `<a href="#grp-${gi}"><span class="s">${g.steps[0].i}–${g.steps[g.steps.length-1].i}</span>${esc(pg.title)}<span class="u mono">${esc(pg.url.replace(BASE,""))}</span></a>`}).join("");
+}
+
+function renderChips(){
+  const counts={}; STEPS.forEach(s=>counts[s.a]=(counts[s.a]||0)+1);
+  const order=Object.keys(ACT).filter(a=>counts[a]);
+  $("#chips").innerHTML = `<button class="chip" type="button" data-f="" aria-pressed="true">All <span class="n">${STEPS.length}</span></button>` +
+    order.map(a=>`<button class="chip" type="button" data-f="${a}" aria-pressed="false">${ACT[a].label} <span class="n">${counts[a]}</span></button>`).join("");
+}
+
+// ---------- events ----------
+document.addEventListener("click", e=>{
+  const c=e.target.closest(".copy"); if(c){ copyText(c.dataset.copy, c); return; }
+  const ch=e.target.closest(".chip"); if(ch){ filter = ch.dataset.f || null;
+    document.querySelectorAll(".chip").forEach(b=>b.setAttribute("aria-pressed", String(b===ch))); render(); }
+});
+$("#q").addEventListener("input", render);
+$("#shots").addEventListener("change", e=>document.body.classList.toggle("hide-shots", !e.target.checked));
+$("#copyAll").addEventListener("click", e=>{
+  const lines = STEPS.map(s=>`${s.i}. ${ACT[s.a].label}: ${s.d}${s.x?`\n   XPath: ${s.x}`:""}${s.v?`\n   Value: ${s.v}`:""}`).join("\n");
+  copyText(lines, e.currentTarget);
+});
+
+$("#fSteps").textContent = STEPS.length;
+$("#fPages").textContent = new Set(STEPS.map(s=>s.p)).size;
+renderChips(); render();
+</script>
+</body>
+</html>

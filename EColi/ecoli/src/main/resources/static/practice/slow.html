@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slow page – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Slow server call</h1>
+    <section class="box">
+      <p>Load data asks the server for records. The answer takes 3 seconds.</p>
+      <button id="loadData" type="button" data-testid="load-data">Load data</button>
+      <p id="slowStatus" class="message good" role="status" data-testid="slow-status">Not loaded</p>
+      <p class="hint">Clicking again while it loads does nothing.</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    (() => {
+      const status = document.getElementById("slowStatus");
+      let loading = false;
+      document.getElementById("loadData").addEventListener("click", async () => {
+        if (loading) return;
+        loading = true;
+        status.textContent = "Loading…";
+        try {
+          const res = await fetch("api/slow?ms=3000&t=" + Date.now(), { cache: "no-store" });
+          const data = await res.json();
+          status.textContent = `Loaded ${data.records} records`;
+        } catch (e) {
+          status.textContent = "Couldn't load the data";
+        }
+        loading = false;
+      });
+    })();
+  </script>
+</body>
+</html>

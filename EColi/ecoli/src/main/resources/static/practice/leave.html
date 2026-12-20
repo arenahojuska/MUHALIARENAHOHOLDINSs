@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leave request – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Leave request</h1>
+    <section class="box">
+      <p>Leave balance: <b data-testid="leave-balance">15 days</b></p>
+      <label for="leaveType">Leave type</label>
+      <select id="leaveType" name="leaveType" data-testid="leave-type">
+        <option>Annual</option>
+        <option>Sick</option>
+        <option>Family</option>
+      </select>
+      <br>
+      <label for="days">Days</label>
+      <input id="days" name="days" type="number" min="1" placeholder="How many days?" data-testid="days">
+      <br>
+      <button id="submitLeave" type="button" data-testid="submit-leave">Submit</button>
+      <button id="saveRequest" type="button" class="plain" data-testid="save-request">Save request</button>
+      <button id="cancelRequest" type="button" class="plain" data-testid="cancel-request">Cancel request</button>
+      <p id="message" class="message" role="status" data-testid="message" hidden></p>
+      <p id="leaveSummary" data-testid="leave-summary"></p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+</body>
+</html>

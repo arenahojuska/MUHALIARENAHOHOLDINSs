@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employees – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+  <style>
+    .wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--tf-surface); font-size: 14px; }
+    th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid var(--tf-blue-line); white-space: nowrap; }
+    th button { background: none; border: 0; color: var(--tf-text); padding: 0; margin: 0; font-weight: 700; }
+    th .arrow { color: var(--tf-blue-text); margin-left: 4px; }
+    .pager { display: flex; align-items: center; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+    td button { padding: 3px 10px; }
+  </style>
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Employees</h1>
+    <section class="box">
+      <p class="hint">20 employees, 5 per page. Click a header to sort; click it again to sort the other way.</p>
+      <div class="wrap">
+        <table id="employees" data-testid="employees" aria-label="Employees">
+          <thead>
+            <tr>
+              <th>Select</th>
+              <th><button type="button" data-key="id">ID<span class="arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" data-key="name">Name<span class="arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" data-key="department">Department<span class="arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" data-key="salary">Salary<span class="arrow" aria-hidden="true"></span></button></th>
+              <th><button type="button" data-key="status">Status<span class="arrow" aria-hidden="true"></span></button></th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button id="prevPage" type="button" class="plain" data-testid="prev-page">Previous</button>
+        <span id="pageInfo" data-testid="page-info"></span>
+        <button id="nextPage" type="button" class="plain" data-testid="next-page">Next</button>
+      </div>
+      <p id="viewing" class="message good" role="status" data-testid="viewing">Nobody chosen</p>
+      <p id="selected" data-testid="selected">Selected: 0</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    (() => {
+      const people = [
+        [1, "Thandi Mokoena", "Finance", 52000, "Active"], [2, "Sipho Dlamini", "IT", 61000, "Active"],
+        [3, "Priya Naidoo", "HR", 38500, "Active"], [4, "Johan van Wyk", "Sales", 45000, "On leave"],
+        [5, "Lerato Khumalo", "IT", 67000, "Active"], [6, "Ahmed Patel", "Finance", 49500, "Active"],
+        [7, "Nomsa Zulu", "Operations", 41000, "Inactive"], [8, "Pieter Botha", "IT", 72000, "Active"],
+        [9, "Zanele Ndlovu", "HR", 43000, "Active"], [10, "Kevin Pillay", "Sales", 39000, "On leave"],
+        [11, "Ayesha Moosa", "Finance", 58000, "Active"], [12, "Bongani Mthembu", "Operations", 46500, "Active"],
+        [13, "Charlene Adams", "Sales", 51000, "Active"], [14, "David Nkosi", "IT", 64000, "Inactive"],
+        [15, "Esther Molefe", "HR", 47000, "Active"], [16, "Faisal Cassim", "Operations", 53500, "Active"],
+        [17, "Grace Mahlangu", "Finance", 60500, "On leave"], [18, "Hendrik Smit", "Sales", 44000, "Active"],
+        [19, "Imani Sithole", "IT", 69000, "Active"], [20, "Jabu Radebe", "Operations", 40500, "Active"],
+      ].map(([id, name, department, salary, status]) => ({ id, name, department, salary, status }));
+      const chosen = new Set();
+      let key = "id", dir = 1, page = 0;
+      const per = 5, pages = Math.ceil(people.length / per);
+      const money = n => "R " + n.toLocaleString("en-US");
+      const body = document.querySelector("#employees tbody");
+      function draw() {
+        const sorted = [...people].sort((a, b) => (a[key] > b[key] ? 1 : a[key] < b[key] ? -1 : 0) * dir);
+        body.innerHTML = "";
+        for (const p of sorted.slice(page * per, page * per + per)) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `<td><input type="checkbox" aria-label="Select ${p.name}"></td><td>${p.id}</td><td>${p.name}</td><td>${p.department}</td>`
+            + `<td>${money(p.salary)}</td><td>${p.status}</td><td><button type="button">View</button></td>`;
+          const box = tr.querySelector("input");
+          box.checked = chosen.has(p.id);
+          box.addEventListener("change", () => {
+            if (box.checked) chosen.add(p.id); else chosen.delete(p.id);
+            document.getElementById("selected").textContent = "Selected: " + chosen.size;
+          });
+          tr.querySelector("button").addEventListener("click", () => {
+            document.getElementById("viewing").textContent = `Viewing: ${p.name} (${p.department})`;
+          });
+          body.append(tr);
+        }
+        document.querySelectorAll("th button").forEach(b => {
+          b.querySelector(".arrow").textContent = b.dataset.key === key ? (dir === 1 ? " ▲" : " ▼") : "";
+          b.parentElement.setAttribute("aria-sort", b.dataset.key === key ? (dir === 1 ? "ascending" : "descending") : "none");
+        });
+        document.getElementById("pageInfo").textContent = `Page ${page + 1} of ${pages}`;
+        document.getElementById("prevPage").disabled = page === 0;
+        document.getElementById("nextPage").disabled = page === pages - 1;
+      }
+      document.querySelectorAll("th button").forEach(b => b.addEventListener("click", () => {
+        if (key === b.dataset.key) dir = -dir; else { key = b.dataset.key; dir = 1; }
+        page = 0;
+        draw();
+      }));
+      document.getElementById("prevPage").addEventListener("click", () => { page = Math.max(0, page - 1); draw(); });
+      document.getElementById("nextPage").addEventListener("click", () => { page = Math.min(pages - 1, page + 1); draw(); });
+      draw();
+    })();
+  </script>
+</body>
+</html>

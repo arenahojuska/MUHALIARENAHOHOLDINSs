@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New tab – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1 data-testid="new-tab-heading">New tab</h1>
+    <section class="box">
+      <p>This page opened in a new tab.</p>
+      <button id="sayHello" type="button" data-testid="say-hello">Say hello</button>
+      <p id="helloResult" role="status" data-testid="hello-result">No greeting yet</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    document.getElementById("sayHello").addEventListener("click", () => {
+      document.getElementById("helloResult").textContent = "Hello from the new tab";
+    });
+  </script>
+</body>
+</html>

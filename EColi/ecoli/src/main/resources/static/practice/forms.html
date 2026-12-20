@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Forms – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Forms</h1>
+
+    <section class="box" aria-label="Your details">
+      <h2>Your details</h2>
+      <label for="fullName">Full name</label>
+      <input id="fullName" name="fullName" type="text" value="Thandi Mokoena" placeholder="Your full name" title="Your name as on your ID" data-testid="full-name">
+      <br>
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="2" placeholder="Anything else?" data-testid="notes"></textarea>
+      <br>
+      <label for="country">Country</label>
+      <select id="country" name="country" data-testid="country">
+        <option value="">Choose a country</option>
+        <option value="za">South Africa</option>
+        <option value="bw">Botswana</option>
+        <option value="na">Namibia</option>
+      </select>
+    </section>
+
+    <section class="box" aria-label="Choices">
+      <h2>Newsletters</h2>
+      <label class="inline"><input type="checkbox" name="news" value="Product news" data-testid="news-product"> Product news</label>
+      <label class="inline"><input type="checkbox" name="news" value="Offers" data-testid="news-offers" checked> Offers</label>
+      <h2>Contact me by</h2>
+      <label class="inline"><input type="radio" name="contact" value="Email" data-testid="contact-email" checked> Email</label>
+      <label class="inline"><input type="radio" name="contact" value="Phone" data-testid="contact-phone"> Phone</label>
+      <button id="saveChoices" type="button" data-testid="save-choices">Save choices</button>
+      <p id="choices" class="message good" role="status" data-testid="choices" hidden></p>
+    </section>
+
+    <section class="box" aria-label="Late and hidden elements">
+      <h2>Late and hidden elements</h2>
+      <p id="lateMessage" class="message good" data-testid="late-message" hidden>This message appeared after 2 seconds</p>
+      <p id="neverShown" data-testid="never-shown" hidden>This element stays hidden</p>
+      <p class="hint">The green message appears 2 seconds after the page opens.</p>
+    </section>
+
+    <section class="box" aria-label="Buttons">
+      <h2>Disabled buttons</h2>
+      <button id="alwaysDisabled" type="button" data-testid="always-disabled" disabled>Always disabled</button>
+      <br><br>
+      <label for="code">Discount code</label>
+      <input id="code" name="code" type="text" placeholder="Type a code" data-testid="code">
+      <br>
+      <button id="applyCode" type="button" data-testid="apply-code" disabled>Apply code</button>
+      <p id="codeResult" class="message good" role="status" data-testid="code-result" hidden></p>
+    </section>
+
+    <section class="box" aria-label="File upload">
+      <h2>File upload</h2>
+      <label for="upload">Choose a file</label>
+      <input id="upload" name="upload" type="file" data-testid="upload">
+      <p id="uploadResult" data-testid="upload-result">No file chosen</p>
+    </section>
+
+    <section class="box" aria-label="Picture and link">
+      <h2>Picture and link</h2>
+      <img src="files/sample-image.png" alt="Purple practice logo" width="64" height="64" title="Practice logo" data-testid="logo">
+      <p><a id="toSecond" href="second.html" data-testid="to-second" title="Open the second page">Go to the second page</a></p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+</body>
+</html>

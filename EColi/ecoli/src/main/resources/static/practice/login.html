@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Log in</h1>
+    <section class="box">
+      <form id="loginForm" data-testid="login-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="off" data-testid="username">
+        <br>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="off" data-testid="password">
+        <br>
+        <label class="inline"><input id="remember" name="remember" type="checkbox" data-testid="remember"> Remember me</label>
+        <button id="loginButton" type="submit" data-testid="login-button">Log in</button>
+      </form>
+      <p id="loginError" class="message bad" role="alert" data-testid="login-error" hidden></p>
+      <p class="hint">Use username <b>tester</b> and password <b>Password1</b>.</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+</body>
+</html>

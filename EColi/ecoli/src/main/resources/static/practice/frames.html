@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frames – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+  <style>
+    iframe { display: block; width: 100%; border: 2px dashed var(--tf-border); border-radius: 6px; background: var(--tf-surface); }
+    #outerFrame { height: 360px; }
+  </style>
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1 data-testid="frames-heading">Frames</h1>
+    <section class="box">
+      <p>The box below is an iFrame. It has another iFrame inside it (a frame inside a frame).</p>
+      <p class="hint">Outer: id <code>outerFrame</code>, name <code>outer</code>. Inner: id <code>innerFrame</code>, name <code>inner</code>.</p>
+      <iframe id="outerFrame" name="outer" title="Outer frame" src="frame-outer.html"></iframe>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+</body>
+</html>

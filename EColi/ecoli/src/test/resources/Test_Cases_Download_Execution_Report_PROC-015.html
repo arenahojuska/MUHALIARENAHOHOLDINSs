@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Cases Download Execution Report PROC-015</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #f8f8fb;
+      margin: 0;
+      padding: 28px 32px 48px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 0 0 4px;
+    }
+    header p {
+      font-size: 11px;
+      color: #7c7c9a;
+      margin: 0;
+    }
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ede9f8;
+      color: #622898;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(98,40,152,0.07);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    thead tr {
+      background: linear-gradient(135deg, #622898 0%, #9b59b6 100%);
+    }
+    th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #2d2d44;
+      vertical-align: top;
+      border-bottom: 1px solid #f0edf8;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 360px;
+    }
+    tr.odd td { background: #faf9fd; }
+    tr.even td { background: #fff; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f3eefc !important; }
+    footer {
+      margin-top: 28px;
+      font-size: 10px;
+      color: #b0aec8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Test Cases Download Execution Report PROC-015</h1>
+    <p>Generated 03 Nov 2026</p>
+  </header>
+  <div class="meta-bar">
+    <span class="meta-chip">3 test cases</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Id</th><th>Description</th><th>Test Steps</th><th>Preconditions</th><th>Sample Data</th><th>Expected Result</th><th>Criticality</th><th>Test Type</th><th>Impacted Applications</th><th>Requirement</th><th>Requirement Id</th><th>Business Process</th><th>Test Scenario</th><th>Test Scenario Id</th><th>Created By</th><th>Created Date</th><th>Last Modified</th><th>Status</th><th>Test Suite</th><th>External Refs</th></tr>
+      </thead>
+      <tbody>
+        <tr class="even"><td>PE_TC_000000_TS_117_001</td><td>Dialog shows the correct title; text; filter summary fields and Included / Not included lists</td><td>Step 1 Observe the dialog title.<br>Step 2 Observe the text directly below the title.<br>Step 3 Observe the Project; Grouping; Period and Results as at fields in the dialog.<br>Step 4 Observe the &quot;Included&quot; section.<br>Step 5 Observe the &quot;Not included&quot; section and its note.</td><td>Download Execution Report dialog is open; single project &quot;Retail Banking Platform&quot; is selected; &quot;All groupings&quot;; &quot;Last 30 days&quot; (covering 3 Oct – 2 Nov 2026); results last loaded at a known time</td><td>Single project: Retail Banking Platform; Grouping: All groupings; Period: Last 30 days (3 Oct – 2 Nov 2026)</td><td>Step 1: title reads &quot;Download Execution Report&quot;. Step 2: text reads &quot;A read-only report of execution results for Retail Banking Platform, Last 30 days.&quot; Step 3: Project = &quot;Retail Banking Platform&quot;; Grouping = &quot;All groupings&quot;; Period = &quot;3 Oct – 2 Nov 2026&quot;; Results as at = the last loaded timestamp. Step 4: &quot;Included&quot; lists &quot;Results Summary&quot;; &quot;Results by Business Process&quot; and &quot;Every Passed or Failed script result from Execution Studio runs in the period&quot;. Step 5: &quot;Not included&quot; lists &quot;Requirement coverage&quot;; &quot;QIS-generated artefacts&quot; and &quot;Engineered-test state or readiness&quot; with note &quot;These are reported in the QIS Dashboard.&quot;</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-DLG-001: Dialog title and text with project label and period; REQ-DLG-002: Project; Grouping; Period as D Mon – D Mon YYYY; Results as at; REQ-DLG-003: Included list; REQ-DLG-004: Not included list with note</td><td>PROC-015: Download Execution Report</td><td>Download Execution Report Dialog — Content</td><td>TS_117</td><td>Tonic QIS</td><td>2026-11-02T08:17:27.177Z</td><td>2026-11-03T08:54:09.534Z</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_118_001</td><td>Cancel closes without downloading; Download HTML closes the dialog and downloads the file; file is correctly named; toast appears</td><td>Step 1 Click &quot;Cancel&quot;.<br>Step 2 Observe whether the dialog closes and whether any file is downloaded.<br>Step 3 Reopen the dialog by clicking &quot;Download report&quot;.<br>Step 4 Click &quot;Download HTML&quot;.<br>Step 5 Observe whether the dialog closes.<br>Step 6 Note the downloaded file name.<br>Step 7 Observe any toast message and its duration.</td><td>Download Execution Report dialog is open; single project &quot;Retail Banking Platform&quot; is selected; Period = Last 30 days</td><td>Project: Retail Banking Platform; Period: Last 30 days</td><td>Step 2: dialog closes; no file is downloaded. Step 5: dialog closes and an HTML file is downloaded. Step 6: file is named &quot;execution-report-retail-banking-platform.html&quot;. Step 7: a toast appears reading &quot;Execution report downloaded for Last 30 days&quot;; it disappears after 4 seconds.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-DLG-005: Cancel closes without downloading; Download HTML downloads and closes; REQ-DLG-008: File named execution-report-[label].html with lower-case hyphens; REQ-DLG-009: Toast for 4 seconds reading Execution report downloaded for [period]</td><td>PROC-015: Download Execution Report</td><td>Download Execution Report Dialog — Buttons; File Name and Toast</td><td>TS_118</td><td>Tonic QIS</td><td>2026-11-02T08:17:27.177Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="even"><td>PE_TC_000000_TS_119_001</td><td>Dialog title text and Project field use the N projects label when multiple projects are selected</td><td>Step 1 Observe the text below the dialog title.<br>Step 2 Observe the Project field in the dialog body.</td><td>Download Execution Report dialog is open; 2 projects are selected</td><td>2 projects selected</td><td>Text below the title reads &quot;A read-only report of execution results for 2 projects, [period].&quot; The Project field in the dialog body also shows &quot;2 projects&quot;.</td><td>High</td><td>Functional</td><td>—</td><td>—</td><td>REQ-DLG-001: Project label is N projects when several are selected; matching the Projects control</td><td>PROC-015: Download Execution Report</td><td>Download Execution Report Dialog — Multi-Project Label</td><td>TS_119</td><td>Tonic QIS</td><td>2026-11-02T08:17:27.177Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>Exported from ecoh &mdash; Test Cases Download Execution Report PROC-015</footer>
+</body>
+</html>

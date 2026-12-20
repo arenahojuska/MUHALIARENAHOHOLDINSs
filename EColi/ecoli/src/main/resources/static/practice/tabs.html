@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabs – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Tabs and windows</h1>
+    <section class="box">
+      <p><a href="new-tab.html" target="_blank" data-testid="open-tab-link">Open the new tab</a></p>
+      <button id="openPopup" type="button" data-testid="open-popup">Open a popup window</button>
+      <p class="hint">Both open new-tab.html in a new tab or window.</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    document.getElementById("openPopup").addEventListener("click", () => window.open("new-tab.html?popup=yes", "_blank", "width=700,height=500"));
+  </script>
+</body>
+</html>

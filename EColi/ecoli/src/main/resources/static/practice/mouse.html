@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mouse – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+  <style>
+    .fruit { display: inline-block; padding: 8px 14px; margin: 4px; background: var(--tf-blue-tint); border-radius: 6px; cursor: grab; }
+    #basket { min-height: 70px; margin-top: 10px; padding: 10px; border: 2px dashed var(--tf-blue); border-radius: 8px; background: var(--tf-surface); }
+    #basket.over { background: var(--tf-blue-lightest); }
+    .menu { position: relative; display: inline-block; }
+    .menu ul { display: none; position: absolute; left: 0; top: 100%; list-style: none; margin: 0; padding: 6px 0; background: var(--tf-surface); box-shadow: 0 2px 8px var(--tf-shadow-color); border-radius: 6px; min-width: 150px; z-index: 5; }
+    .menu:hover ul, .menu:focus-within ul { display: block; }
+    .menu li a { display: block; padding: 6px 14px; color: var(--tf-blue-dark); text-decoration: none; }
+    .menu li a:hover { background: var(--tf-blue-tint); }
+    #area { position: relative; height: 160px; background: var(--tf-surface); border: 1px solid var(--tf-border); border-radius: 8px; }
+    #box { position: absolute; left: 10px; top: 10px; width: 50px; height: 50px; background: var(--tf-blue); border-radius: 6px; cursor: move; }
+  </style>
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1>Mouse and keyboard</h1>
+    <section class="box">
+      <h2>Drag and drop</h2>
+      <span class="fruit" draggable="true" data-testid="apples">Apples</span>
+      <span class="fruit" draggable="true" data-testid="bananas">Bananas</span>
+      <div id="basket" data-testid="basket" aria-label="Basket">Drop fruit here</div>
+      <p id="basketResult" role="status" data-testid="basket-result">Basket: empty</p>
+    </section>
+    <section class="box">
+      <h2>Drag to a place</h2>
+      <div id="area" data-testid="drag-area"><div id="box" data-testid="drag-box" title="Drag me"></div></div>
+      <p id="boxResult" data-testid="box-result">Box not moved</p>
+    </section>
+    <section class="box">
+      <h2>Hover menu</h2>
+      <div class="menu">
+        <button type="button" data-testid="menu-button">Account menu</button>
+        <ul>
+          <li><a href="#profile" data-testid="menu-profile">Profile</a></li>
+          <li><a href="#settings" data-testid="menu-settings">Settings</a></li>
+        </ul>
+      </div>
+      <p id="menuResult" role="status" data-testid="menu-result">No menu item chosen</p>
+    </section>
+    <section class="box">
+      <h2>Keyboard and clipboard</h2>
+      <label for="source">Copy from</label>
+      <input id="source" type="text" value="Copy me please" data-testid="source">
+      <label for="target">Paste into</label>
+      <input id="target" type="text" data-testid="target">
+      <p id="keys" data-testid="keys">Shift is up</p>
+    </section>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    (() => {
+      const basket = document.getElementById("basket"), inBasket = [];
+      document.querySelectorAll(".fruit").forEach(f => f.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", f.textContent)));
+      basket.addEventListener("dragover", e => { e.preventDefault(); basket.classList.add("over"); });
+      basket.addEventListener("dragleave", () => basket.classList.remove("over"));
+      basket.addEventListener("drop", e => {
+        e.preventDefault();
+        basket.classList.remove("over");
+        const name = e.dataTransfer.getData("text/plain");
+        if (name && !inBasket.includes(name)) inBasket.push(name);
+        document.getElementById("basketResult").textContent = "Basket: " + inBasket.join(", ");
+      });
+
+      const area = document.getElementById("area"), box = document.getElementById("box");
+      let dragging = false;
+      box.addEventListener("mousedown", () => { dragging = true; });
+      document.addEventListener("mousemove", e => {
+        if (!dragging) return;
+        const r = area.getBoundingClientRect();
+        box.style.left = Math.max(0, Math.min(r.width - 50, e.clientX - r.left - 25)) + "px";
+        box.style.top = Math.max(0, Math.min(r.height - 50, e.clientY - r.top - 25)) + "px";
+      });
+      document.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        document.getElementById("boxResult").textContent = `Box moved to ${parseInt(box.style.left)}, ${parseInt(box.style.top)}`;
+      });
+
+      document.querySelectorAll(".menu a").forEach(a => a.addEventListener("click", e => {
+        e.preventDefault();
+        document.getElementById("menuResult").textContent = "You chose " + a.textContent;
+      }));
+
+      document.addEventListener("keydown", e => { if (e.key === "Shift") document.getElementById("keys").textContent = "Shift is down"; });
+      document.addEventListener("keyup", e => { if (e.key === "Shift") document.getElementById("keys").textContent = "Shift is up"; });
+    })();
+  </script>
+</body>
+</html>

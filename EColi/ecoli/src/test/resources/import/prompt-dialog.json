@@ -1,0 +1,27 @@
+{
+  "format": "testflow-report-steps",
+  "version": 1,
+  "session": {
+    "name": "Prompt dialog check",
+    "startedAt": "2026-12-13T18:02:11+02:00",
+    "timezone": "Africa/Johannesburg",
+    "durationMs": 30000,
+    "browser": "Chrome 143",
+    "os": "Windows 11",
+    "window": "1536x864",
+    "stepCount": 4
+  },
+  "pages": [
+    { "id": "p1", "title": "Dialogs", "url": "https://leave.example.com/dialogs" }
+  ],
+  "steps": [
+    { "number": 1, "pageId": "p1", "actionType": "open", "action": "Open URL", "description": "Opened the dialogs page",
+      "xpath": null, "value": "https://leave.example.com/dialogs", "note": null, "time": "18:02:11", "screenshot": null },
+    { "number": 2, "pageId": "p1", "actionType": "click", "action": "Click", "description": "Clicked the “Ask my name” button",
+      "xpath": "//button[normalize-space()='Ask my name']", "value": null, "note": null, "time": "18:02:15", "screenshot": null },
+    { "number": 3, "pageId": "p1", "actionType": "alert", "action": "Browser dialog", "description": "A prompt dialog appeared and was answered",
+      "xpath": null, "value": "“What is your name?” → OK: “Thandi “TJ” Mokoena”", "note": null, "time": "18:02:20", "screenshot": null },
+    { "number": 4, "pageId": "p1", "actionType": "info", "action": "Info", "description": "The page greeted the user by name",
+      "xpath": null, "value": null, "note": null, "time": "18:02:22", "screenshot": null }
+  ]
+}

@@ -1,0 +1,27 @@
+/* The practice site's colours: the ONLY file under static/ with colour values. ThemeColoursTest checks it.
+   (The app itself gets its colours from frontend/src/styles.css and theme.ts.) */
+:root {
+  --tf-blue: #0078D4;
+  --tf-blue-dark: #005A9E;
+  --tf-blue-lightest: #EFF6FC;
+  --tf-blue-line: #9CC7EC;
+  --tf-blue-text: #0067B8;
+  --tf-blue-tint: #DEECF9;
+  --tf-border: #E1DFDD;
+  --tf-border-strong: #C8C6C4;
+  --tf-error: #A4262C;
+  --tf-error-bg: #FDE7E9;
+  --tf-on-blue: #FFFFFF;
+  --tf-shadow-color: rgba(0, 0, 0, .12);
+  --tf-skip: #8A8886;
+  --tf-success: #107C10;
+  --tf-success-bg: #DFF6DD;
+  --tf-surface: #FFFFFF;
+  --tf-text: #201F1E;
+  --tf-text-muted: #605E5C;
+}
+
+/* Every interactive element shows where the keyboard is */
+:focus-visible { outline: 2px solid var(--tf-blue) !important; outline-offset: 2px !important; }
+input[type="checkbox"], input[type="radio"], input[type="range"], progress { accent-color: var(--tf-blue); }
+code, pre, kbd, samp { font-family: Consolas, "Cascadia Mono", ui-monospace, monospace; }

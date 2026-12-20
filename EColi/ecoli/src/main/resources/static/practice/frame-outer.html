@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Outer frame</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+  <style>
+    body { background: var(--tf-surface); padding: 10px 14px; }
+    iframe { display: block; width: 100%; height: 170px; border: 2px dashed var(--tf-blue); border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Outer frame</h2>
+  <button id="outerButton" type="button" data-testid="outer-button">Outer button</button>
+  <p id="outerResult" role="status" data-testid="outer-result">Not clicked</p>
+  <iframe id="innerFrame" name="inner" title="Inner frame" src="frame-inner.html"></iframe>
+  <script>
+    document.getElementById("outerButton").addEventListener("click", () => {
+      document.getElementById("outerResult").textContent = "Outer button clicked";
+    });
+  </script>
+</body>
+</html>

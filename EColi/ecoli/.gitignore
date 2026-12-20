@@ -1,0 +1,26 @@
+# Build output
+target/
+
+# App data: test cases, generations, StepCraft scripts, runs and screenshots
+data/
+**/automation/runs/
+**/automation/screenshots/
+
+# Secrets: never commit these
+keys.properties
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+
+# Editors
+.idea/
+*.iml
+.vscode/
+
+# Front end (React): installed packages and build output
+frontend/node_modules/
+frontend/dist/
+frontend/*.tsbuildinfo
+frontend/node/

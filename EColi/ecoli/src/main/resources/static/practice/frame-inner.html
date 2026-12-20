@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Inner frame</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+  <style>body { background: var(--tf-blue-lightest); padding: 10px 14px; }</style>
+</head>
+<body>
+  <h2>Inner frame</h2>
+  <label for="innerName">Name in the inner frame</label>
+  <input id="innerName" type="text" data-testid="inner-name">
+  <button id="innerButton" type="button" data-testid="inner-button">Inner button</button>
+  <p id="innerResult" role="status" data-testid="inner-result">Not clicked</p>
+  <script>
+    document.getElementById("innerButton").addEventListener("click", () => {
+      const name = document.getElementById("innerName").value.trim();
+      document.getElementById("innerResult").textContent = "Inner button clicked" + (name ? " by " + name : "");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long page – Practice site</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <header class="site"><b>Practice site</b><nav aria-label="Main menu"></nav></header>
+  <main>
+    <h1 data-testid="long-top">Long page</h1>
+    <p>Scroll down. There are 40 rows, and the last one says "End of the page".</p>
+    <div id="rows"></div>
+    <p class="row" id="endOfPage" data-testid="end-of-page">End of the page</p>
+  </main>
+  <script src="practice.js"></script>
+  <script>
+    document.getElementById("rows").innerHTML = Array.from({ length: 40 }, (_, i) =>
+      `<p class="row" data-testid="row-${i + 1}">Row ${i + 1}</p>`).join("");
+  </script>
+</body>
+</html>

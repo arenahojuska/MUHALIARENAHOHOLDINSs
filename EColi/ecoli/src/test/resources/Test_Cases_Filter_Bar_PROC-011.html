@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Cases Filter Bar PROC-011</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 13px;
+      color: #1a1a2e;
+      background: #f8f8fb;
+      margin: 0;
+      padding: 28px 32px 48px;
+    }
+    header {
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin: 0 0 4px;
+    }
+    header p {
+      font-size: 11px;
+      color: #7c7c9a;
+      margin: 0;
+    }
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #ede9f8;
+      color: #622898;
+      border-radius: 999px;
+      padding: 3px 12px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px rgba(98,40,152,0.07);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    thead tr {
+      background: linear-gradient(135deg, #622898 0%, #9b59b6 100%);
+    }
+    th {
+      padding: 11px 14px;
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #fff;
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #2d2d44;
+      vertical-align: top;
+      border-bottom: 1px solid #f0edf8;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-width: 360px;
+    }
+    tr.odd td { background: #faf9fd; }
+    tr.even td { background: #fff; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #f3eefc !important; }
+    footer {
+      margin-top: 28px;
+      font-size: 10px;
+      color: #b0aec8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Test Cases Filter Bar PROC-011</h1>
+    <p>Generated 03 Nov 2026</p>
+  </header>
+  <div class="meta-bar">
+    <span class="meta-chip">10 test cases</span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Id</th><th>Description</th><th>Test Steps</th><th>Preconditions</th><th>Sample Data</th><th>Expected Result</th><th>Criticality</th><th>Test Type</th><th>Impacted Applications</th><th>Requirement</th><th>Requirement Id</th><th>Business Process</th><th>Test Scenario</th><th>Test Scenario Id</th><th>Created By</th><th>Created Date</th><th>Last Modified</th><th>Status</th><th>Test Suite</th><th>External Refs</th></tr>
+      </thead>
+      <tbody>
+        <tr class="even"><td>PE_TC_000000_TS_84_001</td><td>Projects dropdown shows only a Search field and alphabetical list; has no All projects option; last selected project cannot be cleared</td><td>Step 1 Click the Projects filter control to open the dropdown.<br>Step 2 Observe the contents and order of items in the dropdown.<br>Step 3 Look for an &quot;All projects&quot; option.<br>Step 4 Select only &quot;Acme Insurance&quot;.<br>Step 5 Attempt to deselect &quot;Acme Insurance&quot;.<br>Step 6 Observe whether it remains selected.</td><td>Dashboard is open; user has access to three projects: &quot;Acme Insurance&quot;; &quot;Beta Corp&quot;; &quot;Zeta Bank&quot;</td><td>Accessible projects: Acme Insurance; Beta Corp; Zeta Bank</td><td>Step 2: dropdown shows a &quot;Search project&quot; field at the top; projects are listed alphabetically: Acme Insurance; Beta Corp; Zeta Bank. Step 3: there is no &quot;All projects&quot; option. Step 6: &quot;Acme Insurance&quot; cannot be deselected — it remains selected.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-001: Multi-select dropdown with Search; alphabetical; at least one project must remain selected</td><td>PROC-011: Filter Bar</td><td>Projects Filter Behaviour</td><td>TS_84</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_84_002</td><td>Typing in Search project filters the list by name (case-insensitive); closed control shows correct label for one and for multiple projects</td><td>Step 1 Open the Projects dropdown.<br>Step 2 Type &quot;retail&quot; in the Search project field.<br>Step 3 Observe the filtered list.<br>Step 4 Close the dropdown with one project selected (e.g. &quot;Retail Banking Platform&quot;). Observe the closed control.<br>Step 5 Select two additional projects (three total). Close the dropdown. Observe the closed control.</td><td>Dashboard is open; user has access to &quot;Retail Banking Platform&quot; (client: Acme Corp); &quot;Retail Insurance&quot; (client: Acme Corp) and &quot;Corporate Finance&quot; (client: Acme Corp)</td><td>Search text: &quot;retail&quot;; one project selected; then three projects selected</td><td>Step 3: only &quot;Retail Banking Platform&quot; and &quot;Retail Insurance&quot; appear — projects whose names contain &quot;retail&quot; regardless of case; &quot;Corporate Finance&quot; is not shown. Step 4: closed control shows &quot;Retail Banking Platform&quot; with &quot;Acme Corp&quot; beneath it. Step 5: closed control shows &quot;3 projects&quot; with &quot;Acme Corp · 3 selected&quot; beneath it.</td><td>High</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-001: Search filters by name; case-insensitive; REQ-FILT-003: Closed control label for one and for several projects</td><td>PROC-011: Filter Bar</td><td>Projects Filter Behaviour</td><td>TS_84</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="even"><td>PE_TC_000000_TS_84_003</td><td>Selecting multiple projects combines all their figures; each requirement in Results by Business Process shows a project tag</td><td>Step 1 Observe the Permutations Executed card and Pass Rate card.<br>Step 2 Expand a requirement belonging to Project Alpha in the Results by Business Process section.<br>Step 3 Observe the bottom of that requirement row for a project tag.</td><td>Dashboard is open; two projects are selected — &quot;Project Alpha&quot; and &quot;Project Beta&quot;; Project Alpha has 30 Passed and 5 Failed results; Project Beta has 20 Passed and 10 Failed results; Results by Business Process is expanded and a requirement belonging to Project Alpha is visible</td><td>Project Alpha: 30 Passed; 5 Failed. Project Beta: 20 Passed; 10 Failed. Combined: 50 Passed; 15 Failed.</td><td>Step 1: Permutations Executed = 65; Pass Rate = 77% (50 of 65 results passed). Step 3: the requirement row shows a tag at the bottom identifying &quot;Project Alpha&quot;. There is no separate Project column.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-004: Several projects selected — every figure combines all; REQ-BP-011: Each requirement shows project tag</td><td>PROC-011: Filter Bar</td><td>Projects Filter Behaviour</td><td>TS_84</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_85_001</td><td>Grouping filter lists only groupings from the selected project in alphabetical order; each option shows script and permutation counts; multi-select and All groupings toggle work correctly</td><td>Step 1 Open the Grouping dropdown.<br>Step 2 Observe which groupings are listed and their order.<br>Step 3 Observe the label shown next to each grouping.<br>Step 4 Select &quot;Nightly Payments&quot; and &quot;Regression Suite&quot;. Close the dropdown. Observe the closed control.<br>Step 5 Reopen the dropdown and click &quot;All groupings&quot;. Close the dropdown. Observe the closed control.</td><td>Dashboard is open; &quot;Project Alpha&quot; is selected; it has four groupings: &quot;API Suite&quot; (3 scripts; 6 permutations); &quot;Nightly Payments&quot; (5 scripts; 10 permutations); &quot;Regression Suite&quot; (8 scripts; 20 permutations); &quot;Smoke Tests&quot; (2 scripts; 4 permutations)</td><td>Project Alpha groupings: API Suite; Nightly Payments; Regression Suite; Smoke Tests</td><td>Step 2: dropdown lists only the four groupings from Project Alpha in alphabetical order: API Suite; Nightly Payments; Regression Suite; Smoke Tests. Step 3: each option shows its counts (e.g. &quot;Nightly Payments 5 scripts · 10 permutations&quot;). Step 4: closed control shows &quot;2 groupings&quot; with &quot;2 of 4 groupings&quot; beneath it. Step 5: closed control shows &quot;All groupings&quot; with &quot;4 groupings&quot; beneath it.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-006: Lists only groupings from selected project; alphabetical; REQ-FILT-007: Multi-select; REQ-FILT-008: Each option shows counts; REQ-FILT-009: All groupings toggle; REQ-FILT-010: Closed control labels</td><td>PROC-011: Filter Bar</td><td>Grouping Filter Behaviour</td><td>TS_85</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="even"><td>PE_TC_000000_TS_85_002</td><td>Changing the project clears any grouping from the prior project that no longer applies</td><td>Step 1 Change the Project filter to &quot;Project Beta&quot;.<br>Step 2 Open the Grouping dropdown.<br>Step 3 Observe the groupings listed.<br>Step 4 Observe whether &quot;Regression Suite&quot; is still selected or visible.</td><td>Dashboard is open; &quot;Project Alpha&quot; is selected with &quot;Regression Suite&quot; active in the Grouping filter; user changes to &quot;Project Beta&quot; which does not have a &quot;Regression Suite&quot; grouping</td><td>Prior project: Project Alpha; prior grouping: Regression Suite; new project: Project Beta (no Regression Suite grouping)</td><td>The Grouping dropdown now lists only the groupings belonging to Project Beta. &quot;Regression Suite&quot; is not listed and is not selected — it has been cleared because it does not apply to Project Beta.</td><td>High</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-006: Grouping list refreshes on project change; selected grouping that no longer applies is cleared</td><td>PROC-011: Filter Bar</td><td>Grouping Filter Behaviour</td><td>TS_85</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_86_001</td><td>Period filter shows exactly four options; custom range end-before-start triggers a date swap</td><td>Step 1 Open the Period filter.<br>Step 2 Observe the options listed.<br>Step 3 Select &quot;Custom range&quot;.<br>Step 4 Enter start date 15 Nov 2026 and end date 01 Nov 2026 (end date before start date).<br>Step 5 Observe the dates shown after entry.</td><td>Dashboard is open</td><td>Period options to verify: Last 7 days; Last 30 days; Last 90 days; Custom range. Custom range input: start = 15 Nov 2026; end = 01 Nov 2026</td><td>Step 2: the options shown are exactly &quot;Last 7 days&quot;; &quot;Last 30 days&quot; (labelled &quot;Default&quot;); &quot;Last 90 days&quot; and &quot;Custom range&quot; — no other options. Step 5: the dates are swapped so that start = 01 Nov 2026 and end = 15 Nov 2026.</td><td>High</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-012: Period options are Last 7 days; Last 30 days (Default); Last 90 days; Custom range; REQ-FILT-013: Custom range end-before-start causes the two to be swapped</td><td>PROC-011: Filter Bar</td><td>Period Filter Behaviour</td><td>TS_86</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="even"><td>PE_TC_000000_TS_87_001</td><td>Changing a filter applies immediately with no Apply button; open on-demand section reloads; collapsed section stays unloaded until expanded</td><td>Step 1 Change the Period filter to &quot;Last 7 days&quot;.<br>Step 2 Immediately observe all four summary cards.<br>Step 3 Observe the Run Quality Per Day chart.<br>Step 4 Observe the Results by Business Process section header.<br>Step 5 Expand Results by Business Process.<br>Step 6 Observe whether its data reflects Last 7 days.</td><td>Dashboard is open; Period = Last 30 days; Run Quality Per Day is expanded; Results by Business Process is collapsed</td><td>Period changed from Last 30 days to Last 7 days; Run Quality Per Day was already expanded; Results by Business Process was collapsed</td><td>Step 2: all four summary cards recalculate for Last 7 days immediately — there is no Apply button. Step 3: Run Quality Per Day reloads and shows data for Last 7 days. Step 4: Results by Business Process remains collapsed and has not automatically reloaded. Step 6: Results by Business Process now loads and shows data for Last 7 days.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-015: Selections apply straight away; all four cards recalculate; REQ-FILT-016: Open on-demand section reloads; closed section stays unloaded</td><td>PROC-011: Filter Bar</td><td>Instant Filter Application</td><td>TS_87</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_88_001</td><td>An open filter dropdown closes when the user clicks outside it</td><td>Step 1 Confirm the Grouping dropdown is open.<br>Step 2 Click on the page background outside the dropdown.<br>Step 3 Observe the dropdown.</td><td>Dashboard is open; the Grouping filter dropdown is open</td><td>Grouping dropdown open; click target is outside the dropdown</td><td>The Grouping dropdown closes.</td><td>Medium</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FILT-017: An open menu must close when the user selects outside it</td><td>PROC-011: Filter Bar</td><td>Filter Menu Closes on Click Outside</td><td>TS_88</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="even"><td>PE_TC_000000_TS_89_001</td><td>Clicking Reload spins the icon; shows the correct toast for each outcome; and updates Results as at</td><td>Step 1 Note the current Results as at value.<br>Step 2 Click Reload.<br>Step 3 While the reload is in progress; observe the Reload icon.<br>Step 4 Scenario A (no new executions): after the reload completes; observe the toast message and its duration; observe the new Results as at value.<br>Step 5 Scenario B (new executions available): trigger another reload when new executions exist; after it completes; observe the toast message.</td><td>Dashboard is open; the Results as at timestamp is visible; test data is available for both a no-new-executions reload and a new-executions reload</td><td>Scenario A: no new execution results since last load. Scenario B: new execution results exist since last load.</td><td>Step 3: the Reload icon spins while the reload is in progress. Step 4: a toast appears reading &quot;Dashboard reloaded — no new executions since last load&quot;; it disappears after 4 seconds; Results as at updates to the date and time of the reload in DD Mon YYYY · HH:MM SAST format. Step 5: a toast appears reading &quot;Dashboard reloaded — new executions loaded&quot;; it disappears after 4 seconds.</td><td>Critical</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FBAR-001: Reload fetches latest results; icon spins; REQ-FBAR-002: Toast for 4 seconds with specified text per outcome; REQ-FBAR-003: Reload updates Results as at</td><td>PROC-011: Filter Bar</td><td>Reload Button — Icon; Toast Messages; Results as at Update</td><td>TS_89</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+<tr class="odd"><td>PE_TC_000000_TS_90_001</td><td>Clicking Download report opens the Download Execution Report dialog</td><td>Step 1 Click &quot;Download report&quot; in the filter bar.<br>Step 2 Observe what appears on screen.</td><td>Dashboard is open</td><td>None</td><td>The Download Execution Report dialog opens.</td><td>High</td><td>Functional</td><td>—</td><td>—</td><td>REQ-FBAR-004: Download report opens the Download Execution Report dialog</td><td>PROC-011: Filter Bar</td><td>Download Report Button</td><td>TS_90</td><td>Tonic QIS</td><td>2026-11-02T08:17:20.922Z</td><td>—</td><td>Active</td><td>—</td><td>—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <footer>Exported from ecoh &mdash; Test Cases Filter Bar PROC-011</footer>
+</body>
+</html>

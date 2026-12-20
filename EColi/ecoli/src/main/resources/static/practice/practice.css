@@ -1,0 +1,31 @@
+@import url("theme.css"); /* every colour below comes from it */
+/* The StepCraft practice site: a plain web page to point automated tests at. */
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 15px; line-height: 1.5; color: var(--tf-text); background: var(--tf-blue-lightest); }
+header.site { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding: 12px 20px; background: var(--tf-text); color: var(--tf-on-blue); }
+header.site b { font-size: 16px; }
+header.site nav { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+header.site a { color: var(--tf-text-muted); text-decoration: none; }
+header.site a:hover, header.site a[aria-current=page] { color: var(--tf-on-blue); text-decoration: underline; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 40px; }
+h1 { margin: 6px 0 14px; font-size: 24px; color: var(--tf-text); }
+h2 { margin: 0 0 10px; font-size: 16px; color: var(--tf-blue-dark); }
+section.box { background: var(--tf-surface); border-radius: 8px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 4px var(--tf-shadow-color); }
+label { display: block; margin-bottom: 10px; font-weight: 500; }
+label.inline { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-bottom: 6px; }
+input[type=text], input[type=password], input[type=number], input[type=email], select, textarea {
+  display: block; width: 100%; max-width: 340px; margin-top: 4px; padding: 7px 9px; font: inherit; border: 1px solid var(--tf-border); border-radius: 4px; background: var(--tf-surface);
+}
+button { padding: 7px 16px; margin: 2px 6px 2px 0; font: inherit; font-weight: 600; color: var(--tf-on-blue); background: var(--tf-blue); border: 1px solid var(--tf-blue); border-radius: 5px; cursor: pointer; }
+button.plain { color: var(--tf-blue-dark); background: var(--tf-surface); border-color: var(--tf-border); }
+button:disabled { color: var(--tf-text-muted); background: var(--tf-skip); border-color: var(--tf-border-strong); cursor: not-allowed; }
+.message { padding: 8px 12px; border-radius: 5px; margin-top: 10px; }
+.message.good { color: var(--tf-success); background: var(--tf-success-bg); }
+.message.bad { color: var(--tf-error); background: var(--tf-error-bg); }
+.hint { color: var(--tf-text-muted); font-size: 13px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+.tiles a { display: block; padding: 12px 14px; background: var(--tf-surface); border-radius: 8px; color: var(--tf-blue-dark); text-decoration: none; font-weight: 600; box-shadow: 0 1px 4px var(--tf-shadow-color); }
+.tiles a small { display: block; color: var(--tf-text-muted); font-weight: 400; }
+.tiles a:hover { background: var(--tf-blue-tint); }
+.row { padding: 26px 16px; margin-bottom: 8px; background: var(--tf-surface); border-radius: 6px; }

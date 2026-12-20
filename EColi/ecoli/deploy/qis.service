@@ -1,0 +1,19 @@
+[Unit]
+Description=QIS Test Case Manager
+After=network.target
+
+[Service]
+User=qis
+WorkingDirectory=/opt/qis
+# Only listens on the server itself; Caddy serves it to the internet over HTTPS.
+ExecStart=/usr/bin/java -Xms128m -Xmx600m -jar /opt/qis/test-case-manager.jar \
+  --server.address=127.0.0.1 \
+  --server.forward-headers-strategy=native \
+  --tcm.secure-cookie=true \
+  --tcm.data-dir=/opt/qis/data
+SuccessExitStatus=143
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
